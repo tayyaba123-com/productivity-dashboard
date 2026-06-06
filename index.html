@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Productivity Dashboard</h1> 
+            <button>Chnage Theme</button>
+        </header>
+
+        <section class="today">
+        <div class="info-bar">
+            <h1>4 may ,2026</h1>
+            <h2>Sundqy,1:00PM</h2>
+            <h3>Samaro</h3>
+        </div>
+        
+        <div class="weather">Weather</div>
+        </section>
+
+
+        <div class="hero">
+            <div class="todo container" id="0"></div>
+            <div class="daily-planer container" id="1"></div>
+            <div class="motivation container" id="2"></div>
+            <div class="pomodoro container" id="3"></div>
+            <div class="daily-goals container" id="4"></div>
+        </div>
+            
+
+        <section class="todo-fullPage fullPage">
+            <div class="header-fullPage">
+              <h1>Your Hit List</h1>
+              <button id="close"><i  class="ri-close-line"></i></button>
+            </div>
+            
+            
+            <div class="todo-container">
+                <div class="addTask ">
+                    <form >
+                        <input id="task-inp" placeholder="Enter Title" type="text" value="">
+                        <textarea placeholder="Enter details" name="" id="" cols="30" rows="30"></textarea>
+                        <div class="mark-imp">
+                            <input type="checkbox" name="checkbox" id="check">
+                            <label for="check">Mark as Impotrant!</label>
+                        </div>
+                        <button>Add task</button>
+                    </form>
+                </div>
+                <div class="allTask ">
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="daily-planer fullPage">
+            <div class="header-fullPage">
+              <h1>daily-planer</h1>
+              <button id="close"><i  class="ri-close-line"></i></button>
+            </div>
+           
+        </section>
+
+        <section class="motivation fullPage">
+            <div class="header-fullPage">
+              <h1>motivation</h1>
+              <button><i  class="ri-close-line"></i></button>
+            </div>
+        </section>
+
+        <section class="pomodoro fullPage">
+            <div class="header-fullPage">
+              <h1>pomodoro</h1>
+              <button id="close"><i  class="ri-close-line"></i></button>
+            </div>
+        </section>
+
+        <section class="daily-goals fullPage">
+            <div class="header-fullPage">
+              <h1>daily-golas</h1>
+              <button><i  class="ri-close-line"></i></button>
+            </div>
+        </section>
+        
+        
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

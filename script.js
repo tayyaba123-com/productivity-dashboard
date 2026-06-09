@@ -5,7 +5,7 @@ const today = document.querySelector("section.today")
 const hero = document.querySelector(".hero")
 const fullPage = document.querySelectorAll("section.fullPage")
 const container = document.querySelectorAll(".container")
-const allPagesBackBtn = document.querySelectorAll("section.fullPage #close")
+const allPagesBackBtn = document.querySelectorAll("section.fullPage .close")
 
 container.forEach((elem)=>{
     elem.addEventListener("click",()=>{
@@ -111,4 +111,117 @@ form.addEventListener("submit",(e)=>{
 
 todoList()
 
+function dailyPlaner(){
+
+let dailyPlaneData  =  JSON.parse(localStorage.getItem("dailyPlaneData")) || {}
+const dailyPlanes =document.querySelector(".daily-planer-container")
+const hours = Array.from({length:24},(_,idx)=> `${idx}:00 - ${idx+1}:00`)
+
+let planes = ''
+
+hours.forEach((hour,idx)=>{
+planes +=  `<div class="daily-plane">
+                    <p>${hour}</p>
+                    <input  id = ${idx} type="text" placeholder = "..." value = "${dailyPlaneData[idx] || " "}">
+                </div>  
+`
+})
+
+dailyPlanes.innerHTML = planes
+
+const dailyPlaneInput = document.querySelectorAll(".daily-planer-container .daily-plane input")
+
+dailyPlaneInput.forEach((input)=>{
+    input.addEventListener("input",()=>{
+        dailyPlaneData[input.id] = input.value
+    localStorage.setItem("dailyPlaneData",JSON.stringify(dailyPlaneData))
+
+    })
+})
+
+}
+
+dailyPlaner()
+
+function motivationalQuote(){
+
+    
+const quote = document.querySelector(".motivaton-container .quote h2")
+const author = document.querySelector(".motivaton-container .quote h4")
+
+
+async function fetchQuote() {
    
+        const response = await fetch(
+            "https://api.freeapi.app/api/v1/public/quotes/quote/random"
+        );
+
+        const responseJson = await response.json()
+        quote.textContent = responseJson.data.content
+        author.textContent = responseJson.data.author
+       
+    }
+
+
+
+
+fetchQuote()
+}
+
+motivationalQuote()
+
+function pomodoroTimer(){
+   let totalSeconds = 24*60*60
+let myTimerInterval = null 
+const timer = document.querySelector(".pomo-container h2")
+const startTimeBtn = document.querySelector(".pomo-container .pomo-btns button.start")
+const pauseTimeBtn = document.querySelector(".pomo-container .pomo-btns button.pause")
+const resetTimeBtn = document.querySelector(".pomo-container .pomo-btns button.reset")
+
+
+
+
+function updateTime(){
+    const hours = Math.floor(totalSeconds/3600)
+    const minutes = Math.floor((totalSeconds%3600)/60)
+    const seconds = totalSeconds%60
+
+    timer.innerHTML = `${String(hours).padStart(2,0)}:${String(minutes).padStart(2,0)}:${String(seconds).padStart(2,0)}`
+}
+
+function startTimer(){
+ clearInterval(myTimerInterval)
+  myTimerInterval =  setInterval(() => {
+    if(totalSeconds>0){
+         totalSeconds--
+        updateTime()
+    }
+    else{
+        
+        clearInterval(myTimerInterval)
+    }   
+   },100);
+
+}
+
+function pauseTimer(){
+    clearInterval(myTimerInterval)
+}
+
+function resetTimer(){
+    clearInterval(myTimerInterval)
+    totalSeconds =24*60*60
+
+    updateTime()
+}
+
+startTimeBtn.addEventListener("click",startTimer)
+pauseTimeBtn.addEventListener("click",pauseTimer)
+resetTimeBtn.addEventListener("click",resetTimer)
+
+}
+
+pomodoroTimer()
+
+
+const 

@@ -198,7 +198,7 @@ section.fullPage .header-fullPage button i:active{
     scale: 0.95;
 }
 
-section.fullPage .todo-container{
+section.fullPage .todo-container , .daily-goals-container{
     display: flex;
     height: 100%;
     width: 100%;
@@ -209,7 +209,7 @@ section.fullPage .todo-container{
     overflow: hidden
 }
 
-section.todo-fullPage .todo-container .addTask{
+section.todo-fullPage .todo-container .addTask , .daily-goals-container .addGoal{
     width: 31%;
     padding: 0.5rem;
     background-color: var(--sec);
@@ -217,7 +217,7 @@ section.todo-fullPage .todo-container .addTask{
 }
 
 
-section.todo-fullPage .todo-container .addTask form{
+section.todo-fullPage .todo-container .addTask form , .daily-goals-container .addGoal form{
 display: flex;
 width: 100%;
 flex-direction: column;
@@ -226,7 +226,7 @@ gap: 0.4rem;
 
 }
 
-section.todo-fullPage .todo-container .addTask form input#task-inp{
+section.todo-fullPage .todo-container .addTask form input#task-inp , .daily-goals-container .addGoal form input{
     padding: 0.3rem;
     font-size: 0.9rem;
     color:var(--tetra);
@@ -237,7 +237,7 @@ section.todo-fullPage .todo-container .addTask form input#task-inp{
 }
 
 
-section.todo-fullPage .todo-container .addTask form textarea{
+section.todo-fullPage .todo-container .addTask form textarea , .daily-goals-container .addGoal form textarea{
  color: var(--tetra);
  padding: 0.3rem;
  font-size: 0.8rem;
@@ -258,7 +258,7 @@ section.todo-fullPage .todo-container .addTask form  .mark-imp input{
     scale: 1.3;
 }
 
-section.todo-fullPage .todo-container .addTask form button{
+section.todo-fullPage .todo-container .addTask form button , .daily-goals-container .addGoal form button{
     background-color: transparent;
     font-size: 1.1rem;
     padding: 0.5rem 0.5rem;
@@ -340,6 +340,193 @@ section.todo-fullPage .todo-container .allTask .task button:active{
 
 
 
+section.fullPage .daily-planer-container{
+     height: 100%;
+    width: 100%; 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    overflow: auto;
+    align-items: flex-start;
+    padding: 1rem;
+    background-color: var(--pri); 
+    border-radius: 0.5rem;
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+    
+}
+
+.daily-planer-container .daily-plane{
+    background-color: var(--sec);
+    width: 49%;
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.4rem 0.3rem;
+    border-radius: 0.4rem;
+    
+}
+
+.daily-planer-container .daily-plane p{
+    font-size: 1rem;
+    width: 15%;
+}
+
+.daily-planer-container .daily-plane input{
+    width: 85%;
+    padding: 0.6rem;
+    outline: none;
+    border: none;
+    background-color: transparent;
+    font-size: 1.4rem;
+    color: var(--tri);
+}
+
+/* section.motivation{
+    perspective: 1000px;
+} */
+
+ .motivaton-container{
+   height: 100%;
+    width: 100%; 
+    display: flex;
+    /* flex-wrap: wrap; */
+    /* gap: 0.7rem; */
+    /* overflow: auto; */
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: var(--pri); 
+    border-radius: 0.4rem;
+   padding: 2rem;
+}
+
+ .motivaton-container .quote{
+/* border: 1px solid red; */
+display: flex;
+ flex-direction: column;
+  padding: 1rem;
+  /* background-color:transparent; */
+  /* width: 47%; */
+  border-radius: 0.4rem;
+  /* height: 70%; */
+  text-align: center;
+  gap: 1rem;
+ 
+  box-shadow: inset 10px 10px 100px var(--sec);
+ }
+
+ .motivaton-container .quote h2{
+  color: var(--tetra);
+  font-size: 2rem;
+ }
+
+ .motivaton-container .quote h4{
+  text-align: right;
+  color: var(--tetra);
+  font-size:1.3rem;
+ }
 
 
+  .motivaton-container .quote i#left-dou-quote{
+    text-align: left;
+    font-size: 2.3rem;
+  }
 
+   .motivaton-container .quote i#right-dou-quote{
+    text-align: right;
+    font-size: 2.3rem;
+  }
+
+  .pomo-container{
+   
+      height: 100%;
+    width: 100%; 
+    display: flex;
+    flex-direction: column;
+    /* flex-wrap: wrap; */
+    gap: 3rem;
+    /* overflow: auto; */
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background-color: var(--pri); 
+    border-radius: 0.4rem;
+  }
+
+  .pomo-container h2{
+   font-size: 6rem;
+   color: var(--tetra);
+  }
+
+  .pomo-container .pomo-btns{
+        display: flex;
+        gap: 1.3rem;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        /* flex-direction: row; */
+    }
+
+.pomo-container .pomo-btns button{
+    padding: 1rem 3rem;
+    font-size: 1.6rem;
+    border: 1px solid var(--tetra);
+    border-radius: 0.4rem;
+    background-color: transparent;
+    color: var(--tetra);
+    font-weight: bold;
+    box-shadow: inset 1px 10px 100px var(--pri);
+    
+}
+
+
+.pomo-container .pomo-btns button:active{
+scale: 0.95;
+}
+
+.daily-goals-container .addGoal form button:active{
+    scale: 0.95;
+}
+.daily-goals-container .addGoal form{
+ justify-content: space-between;
+ gap: 1rem;
+}
+
+.daily-goals-container .addGoal form input{
+ padding: 0.6rem;
+}
+
+
+.daily-goals-container .allGoals{
+    width: 100%;
+    height: 100%;
+    background-color: var(--sec);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 1rem;
+    gap: 3rem;
+    overflow: auto;
+    justify-content: space-between;
+    border-radius: 0.4rem;
+     scrollbar-width: none; 
+    -ms-overflow-style: none; 
+}
+
+.daily-goals-container .allGoals .goal{
+    background-color: var(--sec);
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 0.4rem;
+    border-top-left-radius: 1rem;
+    box-shadow: 10px 10px 10px var(--pri);
+}
+
+
+.daily-goals-container .allGoals .goal h1 {
+font-size: 2.4rem;
+font-weight: bolder;
+}

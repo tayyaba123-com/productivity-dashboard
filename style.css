@@ -291,6 +291,7 @@ section.todo-fullPage .todo-container .allTask .task{
     width: 100%;
     display: flex;
     padding: 0.6rem;
+    align-items: center;
     justify-content: space-between;
     background-color: var(--sec);
     /* border: 1px solid var(--tetra); */
@@ -299,11 +300,19 @@ section.todo-fullPage .todo-container .allTask .task{
     
 }
 
+section.todo-fullPage .todo-container .allTask .task details{
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
+}
 section.todo-fullPage .todo-container .allTask .task h3{
     font-weight: lighter;
     display: flex;
+    font-weight: bold;
     gap: 0.6rem;
     align-items: center;
+    font-size: 1.9rem;
 }
 
 section.todo-fullPage .todo-container .allTask .task h3 span{
@@ -312,6 +321,10 @@ section.todo-fullPage .todo-container .allTask .task h3 span{
     font-size: 0.7rem;
     padding: 0.3rem;
     color: white;
+}
+
+section.todo-fullPage .todo-container .allTask .task p{
+   font-size: 0.8rem;
 }
 
 section.todo-fullPage .todo-container .allTask .task h3 span.true{
@@ -507,7 +520,7 @@ scale: 0.95;
     padding: 1rem;
     gap: 3rem;
     overflow: auto;
-    justify-content: space-between;
+    /* justify-content: space-between; */
     border-radius: 0.4rem;
      scrollbar-width: none; 
     -ms-overflow-style: none; 
@@ -518,10 +531,12 @@ scale: 0.95;
     height: fit-content;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 1rem;
+    align-items: center;
     padding: 1rem;
     border-radius: 0.4rem;
     border-top-left-radius: 1rem;
+    justify-content: center;
     box-shadow: 10px 10px 10px var(--pri);
 }
 
@@ -529,4 +544,22 @@ scale: 0.95;
 .daily-goals-container .allGoals .goal h1 {
 font-size: 2.4rem;
 font-weight: bolder;
+}
+
+.Goal-Comp-Btn{
+    padding: 0.4rem;
+    width: fit-content;
+    /* background-color:  */
+    border: 1px solid var(--pri);
+    border-radius: 0.4rem;
+    font-weight: bold;
+}
+
+
+.Goal-Comp-Btn:hover{
+   border: 2px solid var(--tri) ;
+}
+
+.Goal-Comp-Btn:active{
+   scale: 0.95;
 }

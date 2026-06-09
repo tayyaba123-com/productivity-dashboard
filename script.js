@@ -61,10 +61,14 @@ var sum = ''
 
 
 currentTask.forEach((elem)=>{
+  console.log(elem)
     sum += `<div class="task">
-                        <h3>${elem.task} <span class = ${elem.imp}>imp</span> </h3>
-                        <button>Mark As Completed</button>
-                    </div>`
+                               <details close >
+                                <summary><h3>${elem.task} <span class = ${elem.imp}>imp</span> </h3></summary>
+                                <p>${elem.details}</p>
+                               </details>
+                               <button>Mark As Completed</button>
+                    </div> `
 })
 
 allTask.innerHTML = sum
@@ -224,4 +228,65 @@ resetTimeBtn.addEventListener("click",resetTimer)
 pomodoroTimer()
 
 
-const 
+function dailyGoals(){
+
+const goalTittle = document.querySelector(".addGoal form input")
+const goalDetails = document.querySelector(".addGoal form textarea")
+const addGoalForm = document.querySelector(".addGoal form")
+// const goalCompletedBtn = document.querySelectorAll(".Goal-Comp-Btn")
+let currentGoals =JSON.parse(localStorage.getItem("currentGoals")) || [] 
+
+// console.log(goalCompletedBtn)/
+function renderGoals(){
+
+const allGoals = document.querySelector(".allGoals")
+
+let goalSum = ''
+ currentGoals.forEach((goal)=>{
+      goalSum+=  ` <div class="goal">
+                        <h1>${goal.tittle}</h1>
+                        <p>${goal.deatils}</p>
+                        <button class = "Goal-Comp-Btn">Goal Completed</button>
+                    </div>
+
+`
+ })
+// console.log(goalCompletedBtn)
+
+localStorage.setItem("currentGoals",JSON.stringify(currentGoals))
+
+allGoals.innerHTML = goalSum
+
+const goalCompletedBtn = document.querySelectorAll(".Goal-Comp-Btn")
+
+console.log(goalCompletedBtn)
+goalCompletedBtn.forEach((btn,idx)=>{
+
+    btn.addEventListener("click",()=>{
+        currentGoals.splice(idx,1)
+        renderGoals()
+    })
+})
+
+
+}
+
+renderGoals()
+
+addGoalForm.addEventListener("submit",(e)=>{
+    e.preventDefault()
+    currentGoals.push({tittle:goalTittle.value ||"",deatils:goalDetails.value||""})
+    renderGoals()
+
+    goalTittle.value = ""
+   goalDetails.value = ""
+
+   
+})
+
+
+}
+
+dailyGoals()
+
+
